@@ -11,6 +11,23 @@
         <h1>Library</h1>
     </header>
 
+    <form onsubmit="return handleFormSubmit(event)">
+
+        <label for="title-input">Title:</label><br>
+        <input type="text" id="title-input" name="title" required><br>
+
+        <label for="author-input">Author:</label><br>
+        <input type="text" id="author-input" name="author" required><br>
+
+        <label for="pages-input">Pages:</label><br>
+        <input type="text" id="pages-input" name="pages" required><br>
+
+        <input type="checkbox" id="haveRead-input" name="haveRead-input" value="haveRead">
+        <span>Read</span><br>
+        <button type="submit" id="add">Add</button>
+
+    </form>
+
     <div id="book-container"></div>
 
 </body>
