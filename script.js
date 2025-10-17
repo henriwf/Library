@@ -18,12 +18,13 @@ function addBookToLibrary(title, author, pages, haveRead) {
 
 function displayBooks() {
     const bookContainer = document.getElementById("book-container"); 
+    bookContainer.innerHTML = '';
     
     for (let i = 0; i < myLibrary.length; i++) {
 
         const currentBook = myLibrary[i];
         const bookCard = document.createElement("div");
-        bookCard.id = "book-card"
+        bookCard.classList.add("book-card");
 
         const titleP = document.createElement("p");
         titleP.textContent = currentBook.title;
@@ -41,6 +42,11 @@ function displayBooks() {
         const removeB = document.createElement("button");
         removeB.id = "remove-b";
         removeB.textContent = "Remove";
+        removeB.setAttribute('data-book-id', currentBook.id);
+        removeB.addEventListener('click', () => {
+            const bookId = bookCard.getAttribute('data-book-id'); 
+            removeBook(bookId); 
+        });
 
         bookCard.appendChild(titleP);
         bookCard.appendChild(authorP);
@@ -51,4 +57,26 @@ function displayBooks() {
         bookContainer.appendChild(bookCard);
 
     }
+}
+
+function handleFormSubmit(event) {
+    event.preventDefault(); 
+    const title = document.getElementById("title-input").value; 
+    const author = document.getElementById("author-input").value; 
+    const pages = document.getElementById("pages-input").value;
+    const haveRead = document.getElementById("haveRead-input").checked;
+
+    addBookToLibrary(title, author, pages, haveRead);
+    displayBooks();
+    event.target.reset();
+}
+
+function removeBook(bookId) {
+    const bookIndex = myLibrary.findIndex(book => book.id === bookId);
+
+    if (bookIndex > -1) {
+        myLibrary.splice(bookIndex, 1);
+    }
+
+    displayBooks();
 }
