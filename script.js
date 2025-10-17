@@ -20,6 +20,7 @@ function displayBooks() {
     const bookContainer = document.getElementById("book-container"); 
     bookContainer.innerHTML = '';
     
+    
     for (let i = 0; i < myLibrary.length; i++) {
 
         const currentBook = myLibrary[i];
@@ -44,8 +45,7 @@ function displayBooks() {
         removeB.textContent = "Remove";
         removeB.setAttribute('data-book-id', currentBook.id);
         removeB.addEventListener('click', () => {
-            const bookId = bookCard.getAttribute('data-book-id'); 
-            removeBook(bookId); 
+            removeBook(currentBook.id);
         });
 
         bookCard.appendChild(titleP);
